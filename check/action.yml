@@ -29,7 +29,9 @@ runs:
         ACTOR: ${{ github.actor }}
       run: |
         if [ "$EVENT" = pull_request ]; then
-          evidence-store check --store "${{ inputs.store }}" --base "origin/$BASE_REF" --author "$PR_AUTHOR"
+          # Against the merge commit's own base parent, not the base branch as fetched now: records pushed to it
+          # after GitHub made the merge commit are not in the merge commit, and would read as removed.
+          evidence-store check --store "${{ inputs.store }}" --merge-base "origin/$BASE_REF" --author "$PR_AUTHOR"
         elif [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then
           # The intake bot writes records for the accounts whose issues it read; anyone else writes
           # their own.
