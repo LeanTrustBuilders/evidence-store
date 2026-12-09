@@ -90,8 +90,9 @@ evidence-store name    --repo OWNER/NAME --decl MyLib.main --name "The main theo
 ## Pull requests
 
 Records can also be added by pull request. The check requires that the records it adds are valid and
-**by the pull request's author**, and that no record was changed or removed. A push by a person is
-checked the same way; the intake bot writes records for the accounts whose issues it read.
+**by the pull request's author**, and that no record was changed or removed, against the commit the
+pull request's merge commit was made on (`check --merge-base`): records pushed to the base branch
+while the check waited for a runner are in neither. A push by a person is checked the same way; the intake bot writes records for the accounts whose issues it read.
 `evidence-store add FILE` puts the records of a file (a reader's export from a page, say) into the
 store, each checked and given its id, for such a pull request.
 
@@ -127,7 +128,7 @@ cites.
 evidence-store init    --repo OWNER/NAME --root ROOT --name NAME [--pages-workflow FILE] [--claim NAME] [--labels] [--ref REV]
 evidence-store intake  --repo OWNER/NAME --outcome FILE [--event PATH --event-name NAME] [--sweep-days N]
 evidence-store apply   --repo OWNER/NAME --outcome FILE
-evidence-store check   [--base REV] [--author LOGIN] [--bridges-dataset DIR …]
+evidence-store check   [--base REV | --merge-base REF] [--author LOGIN] [--bridges-dataset DIR …]
 evidence-store carries [--store evidence] [--dataset DIR] [--bridges-dataset DIR …] [--write]
 evidence-store add     FILE [--store evidence]
 evidence-store dataset [--commit SHA | --all] --out DIR [--store evidence] [--repo OWNER/NAME --tag 'dataset-{commit12}']

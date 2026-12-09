@@ -283,9 +283,26 @@ def local_bridges(store: sto.Store, dirs: list[str]) -> dict:
     return out
 
 
+def merge_base(repo_dir: str, ref: str) -> str:
+    """The commit a change was made on: the merge base of ``ref`` (the base branch, as fetched now) and HEAD. For a
+    pull request's merge commit (`refs/pull/N/merge`, which actions/checkout checks out), that is its base parent, the
+    base branch as it was when GitHub made the merge commit; records pushed to the base branch since are not in the
+    merge commit, and are not removed by the change."""
+    out = subprocess.run(["git", "-C", repo_dir, "merge-base", ref, "HEAD"], capture_output=True, text=True)
+    if out.returncode:
+        raise ValueError(f"no merge base of {ref} and HEAD: {out.stderr.strip()}")
+    return out.stdout.strip()
+
+
 def cmd_check(args) -> int:
     store = sto.Store.load(Path(args.repo_dir) / args.store)
     after = store.records
+    if args.merge_base:
+        try:
+            args.base = merge_base(args.repo_dir, args.merge_base)
+        except ValueError as e:
+            print(f"::error::{e}")
+            return 1
     before = sto.records_at(args.repo_dir, args.base, args.store) if args.base else []
     old = {r["id"] for r in before}
     cited = {((r.get("via") or {}).get("repo", ""), (r.get("via") or {}).get("commit", ""))
@@ -575,7 +592,11 @@ def main(argv: list[str] | None = None) -> int:
     q = sub.add_parser("check", help="check a change to the store")
     q.add_argument("--repo-dir", default=".")
     q.add_argument("--store", default="evidence")
-    q.add_argument("--base", help="the revision before the change")
+    base = q.add_mutually_exclusive_group()
+    base.add_argument("--base", help="the revision before the change")
+    base.add_argument("--merge-base", metavar="REF",
+                      help="the revision before the change is the merge base of REF and HEAD: for a pull request, "
+                           "its merge commit's base parent, whatever was pushed to the base branch since")
     q.add_argument("--author", help="new records must be by this GitHub login")
     q.add_argument("--bridges-dataset", action="append", metavar="DIR",
                    help="the dataset of a bridges repository at a commit new carries cite, instead of its release")
