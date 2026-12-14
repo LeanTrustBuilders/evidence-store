@@ -1,14 +1,14 @@
-{"toolchain": "leanprover/lean4:v4.37.0-rc1",
+{"toolchain": "leanprover/lean4:v4.37.0-rc2",
  "spec": "ltb-dataset/2",
- "producer": {"version": "0.16.0", "parts": 1, "name": "trust-extract"},
+ "producer": {"version": "0.20.0", "parts": 1, "name": "trust-extract"},
  "packages":
  [{"roots": ["Fixture.Bridges"],
    "requires": ["TrustAnnotations", "lean4"],
    "project": true,
    "name": "Fixture",
    "modules": 2},
-  {"url": "https://github.com/LeanTrustBuilders/annotations",
-   "rev": "ca6e6e729eb118a2928c554d4a9f1b979dc09018",
+  {"url": "/home/rdegenne/Documents/Lean/LeanTrustBuilders/annotations",
+   "rev": "7f074e7c36149b99011a01365d0b426d9666a68f",
    "requires": ["lean4"],
    "name": "TrustAnnotations",
    "modules": 7},
@@ -22,8 +22,8 @@
   "dirty": false,
   "commit": "C"},
  "lean":
- {"version": "4.37.0-rc1",
-  "githash": "0b77e12952ad39077d80d8bd6b66d601f225c321"},
+ {"version": "4.37.0-rc2",
+  "githash": "97c12b4b3a30da846df0acb6ea9bedffa21428ea"},
  "hasher":
  {"meaning": "ltb-meaning/2",
   "local": "ltb-local/4",
@@ -64,7 +64,7 @@
    "name": "signature",
    "file": "facets/signature.jsonl",
    "description":
-   "every node's signature as Lean prints it (`name (x : α) … : β`), for hovers; with `refs`, as in the statement facet",
+   "every node's signature as Lean prints it (`name (x : α) … : β`, binders with their types), for hovers; with `refs`, as in the statement facet; for a structure that extends others, `extends`: each parent's type, as doc-gen4's header shows it",
    "count": 75},
   {"schema": "statement/1",
    "name": "statement",

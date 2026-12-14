@@ -16,7 +16,9 @@
 {"decl":"Fixture.triple_pos","refs":[[24,27,"Nat"],[36,37,"LT.lt"],[45,46,"LT.lt"],[47,61,"Fixture.triple"]],"text":"Fixture.triple_pos (n : Nat) (h : 0 < n) : 0 < Fixture.triple n"}
 {"decl":"Fixture.Bounded","refs":[],"text":"Fixture.Bounded : Type"}
 {"decl":"Fixture.«term𝟚_»","refs":[[19,35,"Lean.ParserDescr"]],"text":"Fixture.«term𝟚_» : Lean.ParserDescr"}
+{"decl":"Fixture.BigPos","extends":[{"refs":[[0,11,"Fixture.Pos"]],"text":"Fixture.Pos"}],"refs":[],"text":"Fixture.BigPos : Type"}
 {"decl":"Fixture.double_two","refs":[[21,22,"Fixture.double"],[24,25,"Eq"]],"text":"Fixture.double_two : 𝟚2 = 4"}
+{"decl":"Fixture.exists_double","refs":[[27,30,"Nat"],[34,35,"Exists"],[39,40,"Exists"],[41,44,"Nat"],[47,48,"Exists"],[52,53,"Exists"],[56,57,"LE.le"],[60,61,"HMul.hMul"],[68,69,"Eq"],[70,71,"Fixture.double"]],"text":"Fixture.exists_double (n : Nat) : ∃ (m : Nat), ∃ (x : m ≤ 2 * n), m = 𝟚n"}
 {"decl":"Fixture.IsDouble","refs":[[24,27,"Nat"]],"text":"Fixture.IsDouble (n m : Nat) : Prop"}
 {"decl":"Fixture.IsDouble.unique","refs":[[33,36,"Nat"],[44,60,"Fixture.IsDouble"],[72,88,"Fixture.IsDouble"],[100,101,"Eq"]],"text":"Fixture.IsDouble.unique {n a b : Nat} (ha : Fixture.IsDouble n a) (hb : Fixture.IsDouble n b) :\n  a = b"}
 {"decl":"Fixture.double_triple","refs":[[27,30,"Nat"],[34,35,"Fixture.double"],[37,38,"HAdd.hAdd"],[41,42,"Eq"],[43,57,"Fixture.triple"]],"text":"Fixture.double_triple (n : Nat) : 𝟚n + n = Fixture.triple n"}
@@ -29,6 +31,7 @@
 {"decl":"Eq","refs":[],"text":"Eq.{u_1} {α : Sort u_1} : α → α → Prop"}
 {"decl":"Eq.symm","refs":[[42,43,"Eq"],[51,52,"Eq"]],"text":"Eq.symm.{u} {α : Sort u} {a b : α} (h : a = b) : b = a"}
 {"decl":"Eq.trans","refs":[[46,47,"Eq"],[59,60,"Eq"],[68,69,"Eq"]],"text":"Eq.trans.{u} {α : Sort u} {a b c : α} (h₁ : a = b) (h₂ : b = c) : a = c"}
+{"decl":"Exists","refs":[],"text":"Exists.{u} {α : Sort u} (p : α → Prop) : Prop"}
 {"decl":"False","refs":[],"text":"False : Prop"}
 {"decl":"GT.gt","refs":[[24,26,"LT"]],"text":"GT.gt.{u} {α : Type u} [LT α] (a b : α) : Prop"}
 {"decl":"HAdd","refs":[[46,54,"outParam"]],"text":"HAdd.{u, v, w} (α : Type u) (β : Type v) (γ : outParam (Type w)) : Type (max (max u v) w)"}
@@ -47,6 +50,7 @@
 {"decl":"Int.natCast_mul","refs":[[23,26,"Nat"],[34,35,"HMul.hMul"],[39,40,"Eq"],[44,45,"HMul.hMul"]],"text":"Int.natCast_mul (n m : Nat) : ↑(n * m) = ↑n * ↑m"}
 {"decl":"Int.sub_eq_zero_of_eq","refs":[[29,32,"Int"],[41,42,"Eq"],[50,51,"HSub.hSub"],[54,55,"Eq"]],"text":"Int.sub_eq_zero_of_eq {a b : Int} (h : a = b) : a - b = 0"}
 {"decl":"Int.sub_nonneg_of_le","refs":[[28,31,"Int"],[40,41,"LE.le"],[49,50,"LE.le"],[53,54,"HSub.hSub"]],"text":"Int.sub_nonneg_of_le {a b : Int} (h : b ≤ a) : 0 ≤ a - b"}
+{"decl":"LE","refs":[],"text":"LE.{u} (α : Type u) : Type u"}
 {"decl":"LT","refs":[],"text":"LT.{u} (α : Type u) : Type u"}
 {"decl":"Lean.Name.mkStr1","refs":[[23,29,"String"],[33,42,"Lean.Name"]],"text":"Lean.Name.mkStr1 (s₁ : String) : Lean.Name"}
 {"decl":"Lean.Name.mkStr2","refs":[[26,32,"String"],[36,45,"Lean.Name"]],"text":"Lean.Name.mkStr2 (s₁ s₂ : String) : Lean.Name"}
@@ -87,8 +91,10 @@
 {"decl":"List.decidableBAll","refs":[[52,65,"DecidablePred"],[74,78,"List"],[86,95,"Decidable"],[110,111,"Membership.mem"]],"text":"List.decidableBAll.{u} {α : Type u} (p : α → Prop) [DecidablePred p] (l : List α) :\n  Decidable (∀ (x : α), x ∈ l → p x)"}
 {"decl":"Nat","refs":[],"text":"Nat : Type"}
 {"decl":"Nat.cast","refs":[[27,34,"NatCast"],[40,43,"Nat"]],"text":"Nat.cast.{u} {R : Type u} [NatCast R] : Nat → R"}
+{"decl":"Nat.decLe","refs":[[17,20,"Nat"],[24,33,"Decidable"],[37,38,"LE.le"]],"text":"Nat.decLe (n m : Nat) : Decidable (n ≤ m)"}
 {"decl":"Nat.decLt","refs":[[17,20,"Nat"],[24,33,"Decidable"],[37,38,"LT.lt"]],"text":"Nat.decLt (n m : Nat) : Decidable (n < m)"}
 {"decl":"Nat.le_of_not_lt","refs":[[24,27,"Nat"],[31,32,"Not"],[34,35,"LT.lt"],[42,43,"LE.le"]],"text":"Nat.le_of_not_lt {a b : Nat} : ¬a < b → b ≤ a"}
+{"decl":"Nat.lt_of_not_le","refs":[[24,27,"Nat"],[34,35,"Not"],[37,38,"LE.le"],[46,47,"LT.lt"]],"text":"Nat.lt_of_not_le {a b : Nat} (h : ¬a ≤ b) : b < a"}
 {"decl":"Nat.lt_or_gt_of_ne","refs":[[26,29,"Nat"],[39,40,"Ne"],[48,49,"LT.lt"],[52,53,"Or"],[56,57,"GT.gt"]],"text":"Nat.lt_or_gt_of_ne {a b : Nat} (ne : a ≠ b) : a < b ∨ a > b"}
 {"decl":"Nat.one_pos","refs":[[16,17,"LT.lt"]],"text":"Nat.one_pos : 0 < 1"}
 {"decl":"Nat.pred","refs":[[11,14,"Nat"],[17,20,"Nat"]],"text":"Nat.pred : Nat → Nat"}
@@ -108,6 +114,7 @@
 {"decl":"instHAdd","refs":[[31,34,"Add"],[40,44,"HAdd"]],"text":"instHAdd.{u_1} {α : Type u_1} [Add α] : HAdd α α α"}
 {"decl":"instHMul","refs":[[31,34,"Mul"],[40,44,"HMul"]],"text":"instHMul.{u_1} {α : Type u_1} [Mul α] : HMul α α α"}
 {"decl":"instHSub","refs":[[31,34,"Sub"],[40,44,"HSub"]],"text":"instHSub.{u_1} {α : Type u_1} [Sub α] : HSub α α α"}
+{"decl":"instLENat","refs":[[12,14,"LE"],[15,18,"Nat"]],"text":"instLENat : LE Nat"}
 {"decl":"instLTNat","refs":[[12,14,"LT"],[15,18,"Nat"]],"text":"instLTNat : LT Nat"}
 {"decl":"instMulNat","refs":[[13,16,"Mul"],[17,20,"Nat"]],"text":"instMulNat : Mul Nat"}
 {"decl":"instNatCastInt","refs":[[17,24,"NatCast"],[25,28,"Int"]],"text":"instNatCastInt : NatCast Int"}

@@ -19,7 +19,9 @@
 {"decl":"Fixture.Bridges.FromA.bridge.Fixture.double","refs":[[46,87,"Fixture.Bridges.FromA.goal.Fixture.double"]],"text":"Fixture.Bridges.FromA.bridge.Fixture.double : Fixture.Bridges.FromA.goal.Fixture.double"}
 {"decl":"Fixture.Bridges.FromA.goal.Fixture.double","refs":[],"text":"Fixture.Bridges.FromA.goal.Fixture.double : Prop"}
 {"decl":"Fixture.«term𝟚_»","refs":[[19,35,"Lean.ParserDescr"]],"text":"Fixture.«term𝟚_» : Lean.ParserDescr"}
+{"decl":"Fixture.BigPos","extends":[{"refs":[[0,11,"Fixture.Pos"]],"text":"Fixture.Pos"}],"refs":[],"text":"Fixture.BigPos : Type"}
 {"decl":"Fixture.double_two","refs":[[21,22,"Fixture.double"],[24,25,"Eq"]],"text":"Fixture.double_two : 𝟚2 = 4"}
+{"decl":"Fixture.exists_double","refs":[[27,30,"Nat"],[34,35,"Exists"],[39,40,"Exists"],[41,44,"Nat"],[47,48,"Exists"],[52,53,"Exists"],[56,57,"LE.le"],[60,61,"HMul.hMul"],[68,69,"Eq"],[70,71,"Fixture.double"]],"text":"Fixture.exists_double (n : Nat) : ∃ (m : Nat), ∃ (x : m ≤ 2 * n), m = 𝟚n"}
 {"decl":"Fixture.DoubleBig","refs":[[23,26,"Nat"]],"text":"Fixture.DoubleBig (n : Nat) : Prop"}
 {"decl":"Fixture.quad","refs":[[18,21,"Nat"],[25,28,"Nat"]],"text":"Fixture.quad (n : Nat) : Nat"}
 {"decl":"Fixture.IsDouble","refs":[[24,27,"Nat"]],"text":"Fixture.IsDouble (n m : Nat) : Prop"}
@@ -34,6 +36,7 @@
 {"decl":"Eq","refs":[],"text":"Eq.{u_1} {α : Sort u_1} : α → α → Prop"}
 {"decl":"Eq.symm","refs":[[42,43,"Eq"],[51,52,"Eq"]],"text":"Eq.symm.{u} {α : Sort u} {a b : α} (h : a = b) : b = a"}
 {"decl":"Eq.trans","refs":[[46,47,"Eq"],[59,60,"Eq"],[68,69,"Eq"]],"text":"Eq.trans.{u} {α : Sort u} {a b c : α} (h₁ : a = b) (h₂ : b = c) : a = c"}
+{"decl":"Exists","refs":[],"text":"Exists.{u} {α : Sort u} (p : α → Prop) : Prop"}
 {"decl":"False","refs":[],"text":"False : Prop"}
 {"decl":"GT.gt","refs":[[24,26,"LT"]],"text":"GT.gt.{u} {α : Type u} [LT α] (a b : α) : Prop"}
 {"decl":"HAdd","refs":[[46,54,"outParam"]],"text":"HAdd.{u, v, w} (α : Type u) (β : Type v) (γ : outParam (Type w)) : Type (max (max u v) w)"}
@@ -93,8 +96,10 @@
 {"decl":"List.decidableBAll","refs":[[52,65,"DecidablePred"],[74,78,"List"],[86,95,"Decidable"],[110,111,"Membership.mem"]],"text":"List.decidableBAll.{u} {α : Type u} (p : α → Prop) [DecidablePred p] (l : List α) :\n  Decidable (∀ (x : α), x ∈ l → p x)"}
 {"decl":"Nat","refs":[],"text":"Nat : Type"}
 {"decl":"Nat.cast","refs":[[27,34,"NatCast"],[40,43,"Nat"]],"text":"Nat.cast.{u} {R : Type u} [NatCast R] : Nat → R"}
+{"decl":"Nat.decLe","refs":[[17,20,"Nat"],[24,33,"Decidable"],[37,38,"LE.le"]],"text":"Nat.decLe (n m : Nat) : Decidable (n ≤ m)"}
 {"decl":"Nat.decLt","refs":[[17,20,"Nat"],[24,33,"Decidable"],[37,38,"LT.lt"]],"text":"Nat.decLt (n m : Nat) : Decidable (n < m)"}
 {"decl":"Nat.le_of_not_lt","refs":[[24,27,"Nat"],[31,32,"Not"],[34,35,"LT.lt"],[42,43,"LE.le"]],"text":"Nat.le_of_not_lt {a b : Nat} : ¬a < b → b ≤ a"}
+{"decl":"Nat.lt_of_not_le","refs":[[24,27,"Nat"],[34,35,"Not"],[37,38,"LE.le"],[46,47,"LT.lt"]],"text":"Nat.lt_of_not_le {a b : Nat} (h : ¬a ≤ b) : b < a"}
 {"decl":"Nat.lt_or_gt_of_ne","refs":[[26,29,"Nat"],[39,40,"Ne"],[48,49,"LT.lt"],[52,53,"Or"],[56,57,"GT.gt"]],"text":"Nat.lt_or_gt_of_ne {a b : Nat} (ne : a ≠ b) : a < b ∨ a > b"}
 {"decl":"Nat.one_pos","refs":[[16,17,"LT.lt"]],"text":"Nat.one_pos : 0 < 1"}
 {"decl":"Nat.pred","refs":[[11,14,"Nat"],[17,20,"Nat"]],"text":"Nat.pred : Nat → Nat"}

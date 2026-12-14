@@ -17,7 +17,9 @@
 {"decl":"Fixture.Bounded","end":[63,34],"keyword":"structure","path":"Fixture/Basic.lean","start":[60,0]}
 {"decl":"Fixture.Bridges.FromA.bridge.Fixture.double","end":[7,94],"keyword":"theorem","path":"Fixture/Bridges.lean","start":[6,0]}
 {"decl":"Fixture.«term𝟚_»","end":[6,31],"keyword":"notation","path":"Fixture/Notation.lean","start":[5,0]}
+{"decl":"Fixture.BigPos","end":[17,16],"keyword":"structure","path":"Fixture/Notation.lean","start":[15,0]}
 {"decl":"Fixture.double_two","end":[9,36],"keyword":"theorem","path":"Fixture/Notation.lean","start":[8,0]}
+{"decl":"Fixture.exists_double","end":[13,42],"keyword":"theorem","path":"Fixture/Notation.lean","start":[11,0]}
 {"decl":"Fixture.DoubleBig","end":[6,29],"keyword":"structure","path":"Fixture/Quad.lean","start":[5,0]}
 {"decl":"Fixture.quad","end":[3,71],"keyword":"def","path":"Fixture/Quad.lean","start":[3,0]}
 {"decl":"Fixture.IsDouble","end":[12,44],"keyword":"def","path":"Fixture/Uses.lean","start":[10,0]}

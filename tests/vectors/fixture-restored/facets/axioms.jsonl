@@ -19,7 +19,9 @@
 {"axioms":["Classical.choice","Quot.sound","propext"],"decl":"Fixture.Bridges.FromA.bridge.Fixture.double","sorry":false}
 {"axioms":[],"decl":"Fixture.Bridges.FromA.goal.Fixture.double","sorry":false}
 {"axioms":[],"decl":"Fixture.«term𝟚_»","sorry":false}
+{"axioms":[],"decl":"Fixture.BigPos","sorry":false}
 {"axioms":[],"decl":"Fixture.double_two","sorry":false}
+{"axioms":["Classical.choice","Quot.sound","propext"],"decl":"Fixture.exists_double","sorry":false}
 {"axioms":[],"decl":"Fixture.DoubleBig","sorry":false}
 {"axioms":[],"decl":"Fixture.quad","sorry":false}
 {"axioms":[],"decl":"Fixture.IsDouble","sorry":false}
