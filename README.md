@@ -100,9 +100,11 @@ store, each checked and given its id, for such a pull request.
 
 When the library updates a dependency that rewrote definitions underneath reviewed declarations, a
 **carry** (S3) moves a review to the new version, citing bridges: theorems that the old version of a
-rewritten definition equals the new one ([mathlib-bridges](https://github.com/LeanTrustBuilders/mathlib-bridges)).
+rewritten definition equals the new one ([mathlib-bridges](https://github.com/LeanTrustBuilders/mathlib-bridges)),
+or characterizations: theorems, proved in both versions, that it is the one object with a property
+([mathlib-catalogue](https://github.com/LeanTrustBuilders/mathlib-catalogue)).
 A reviewed declaration that reads the same is carried when, with those definitions keeping their old
-hashes, its hash is the review's: a bridges repository holding the library and the bridges
+hashes, its hash is the review's: a bridges repository holding the library and these theorems
 ([LeanMachineLearning/bridges](https://github.com/LeanMachineLearning/bridges)) publishes these
 hashes in its dataset. A store takes carries when its `store.json` names the bridges repositories
 and the carrier:
@@ -119,7 +121,7 @@ runs daily, on demand and on a `bridges` repository dispatch. It runs `evidence-
 --write` with the latest datasets of the library and of each bridges repository, checks the carries
 as the evidence check would (a push with the workflow's token starts no workflow), and pushes them as
 the carrier. The check refuses a carry by anyone else, of a record the store does not hold,
-or that its bridge's dataset does not justify: it downloads that dataset at the commit the carry
+or that the dataset it cites does not justify: it downloads that dataset at the commit the carry
 cites.
 
 ## Command line
